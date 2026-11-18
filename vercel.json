@@ -3,5 +3,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/webinar",
+      "destination": "https://docs.google.com/forms/d/e/1FAIpQLSetfEVJ_OlR0MiNuqsyV-xPZe1xjU_xq8b41mtGsYN9LvJwVg/viewform",
+      "permanent": false
+    }
+  ],
+  "rewrites":[{ "source": "/(.*)", "destination": "/index.html" }]
 }
