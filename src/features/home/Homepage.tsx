@@ -223,7 +223,7 @@ const Homepage = () => {
                 Build now. <span className="brand-gradient-text">Pay small small.</span>
               </h2>
               <p className="text-slate-300 leading-8 mb-8 max-w-xl">
-                Don&apos;t put off your website, app, or business system because of the upfront cost. Pay an agreed deposit, use your platform from launch day, and spread the rest of the development cost over 3 to 6 months. Your quote shows both prices side by side, and nothing is hidden.
+                Don&apos;t put off your website, app, or business system because of the upfront cost. Pay an agreed deposit, use your platform from launch day, and spread the rest of the development cost over 3 to 6 months. Your quote fixes the full price before you sign, and nothing is hidden.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Button title="Explore BuildFlex" onClick={() => navigate("/buildflex")} className="w-auto py-3 px-6" />

@@ -161,7 +161,7 @@ const BuildFlexForm = () => {
         )}
       </button>
       <p className="text-slate-400 text-xs text-center leading-5">
-        Applying is free and doesn't commit you to anything. We'll send an outright quote and a BuildFlex quote so you can compare.
+        Applying is free and doesn't commit you to anything. We'll send your BuildFlex price, deposit, and monthly plan.
       </p>
     </form>
   );

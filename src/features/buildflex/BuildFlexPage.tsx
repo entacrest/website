@@ -22,20 +22,22 @@ import {
   Store,
   UserRound,
   Wallet,
+  XCircle,
 } from "lucide-react";
 import Button from "@/components/Button";
 import { services } from "@/components/data";
 import BuildFlexForm from "./BuildFlexForm";
 
-// Illustrative rates only. Final premiums and deposits are set per project in the quote
-// and are still being finalised, so keep every figure on this page labelled as an example.
+// Illustrative only: keep every figure on this page labelled as an example.
+// The 3-month plan is the base project price; longer plans add a loading.
+// The standard (outright) price is internal and is never shown to clients.
 const plans = [
-  { months: 3, premium: 0.04 },
-  { months: 4, premium: 0.06 },
-  { months: 6, premium: 0.09 },
+  { months: 3, loading: 0 },
+  { months: 4, loading: 0.1 },
+  { months: 6, loading: 0.2 },
 ];
 const DEPOSIT_RATE = 0.3;
-const budgetPresets = [500_000, 1_000_000, 2_500_000, 5_000_000];
+const budgetPresets = [150_000, 300_000, 500_000, 1_000_000];
 
 const naira = (n: number) =>
   new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n);
@@ -49,7 +51,7 @@ const scheduleMock = [
 
 const journey = [
   { icon: MessageSquareText, title: "Tell us what you need", desc: "Share your project idea through the form below, WhatsApp, or a call." },
-  { icon: FileCheck2, title: "Get two quotes", desc: "We scope the project and send an outright price and a BuildFlex price side by side." },
+  { icon: FileCheck2, title: "Get your quote", desc: "We scope the project for free and send your BuildFlex price, deposit, and monthly plan." },
   { icon: ShieldCheck, title: "Apply and get approved", desc: "Choose BuildFlex, complete a short application, and we review your project and repayment plan." },
   { icon: FileSignature, title: "Sign and pay your deposit", desc: "You sign the agreement and payment schedule, pay the deposit, and fund your project resources." },
   { icon: Rocket, title: "We build and launch", desc: "We design, build, test, and deploy. You get progress updates and full use of your platform at launch." },
@@ -78,8 +80,8 @@ const faqs = [
     a: "No. We don't lend money. BuildFlex lets you pay for software we build for you in instalments instead of all at once. You only ever pay Entacrest for the development work in your agreement.",
   },
   {
-    q: "Why is the BuildFlex price higher than paying outright?",
-    a: "Spreading payments adds administration, collection, and risk on our side, so BuildFlex carries a small premium. Your quote shows both prices side by side, and the full amount you'll pay is fixed before you sign.",
+    q: "Why do longer plans cost more?",
+    a: "Spreading payments over more months adds administration, collection, and risk on our side, so 4- and 6-month plans cost a little more than 3 months. In return, your monthly payments are smaller. The full amount you'll pay is fixed in your quote before you sign.",
   },
   {
     q: "How much is the deposit?",
@@ -105,12 +107,11 @@ const faqs = [
 
 const BuildFlexPage = () => {
   const navigate = useNavigate();
-  const [budget, setBudget] = useState(1_000_000);
+  const [budget, setBudget] = useState(150_000);
   const [months, setMonths] = useState(6);
 
   const plan = plans.find((p) => p.months === months) ?? plans[plans.length - 1];
-  const premium = Math.round(budget * plan.premium);
-  const flexPrice = budget + premium;
+  const flexPrice = Math.round(budget * (1 + plan.loading));
   const deposit = Math.round(flexPrice * DEPOSIT_RATE);
   const monthly = Math.round((flexPrice - deposit) / plan.months);
 
@@ -190,10 +191,10 @@ const BuildFlexPage = () => {
       {/* Two ways to pay */}
       <section className="max-w-7xl mx-auto px-5 py-20 md:py-28">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-brand-600 font-semibold text-sm uppercase tracking-widest mb-3">Your choice</p>
-          <h2 className="heading-text font-bold text-ink-900">Two ways to pay for the same great build</h2>
+          <p className="text-brand-600 font-semibold text-sm uppercase tracking-widest mb-3">Why BuildFlex</p>
+          <h2 className="heading-text font-bold text-ink-900">Your customers are online. Your budget shouldn&apos;t keep you offline.</h2>
           <p className="text-slate-500 mt-4 leading-7">
-            Every Entacrest project comes with both options. Same team, same quality, same delivery. Only the payment schedule changes.
+            Every month without a proper website, online store, or system is a month of missed orders and manual work. BuildFlex gets you online now.
           </p>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
@@ -201,13 +202,13 @@ const BuildFlexPage = () => {
             <div className="w-12 h-12 rounded-2xl bg-ink-900 flex items-center justify-center mb-6">
               <Wallet size={22} className="text-brand-300" />
             </div>
-            <p className="text-slate-500 text-xs font-semibold uppercase tracking-widest mb-2">Option A</p>
-            <h3 className="text-2xl font-bold text-ink-900 mb-3">Outright payment</h3>
-            <p className="text-slate-500 leading-7 mb-6">Pay the standard project price according to the usual project milestones. This is the lowest total cost.</p>
+            <p className="text-slate-500 text-xs font-semibold uppercase tracking-widest mb-2">Without BuildFlex</p>
+            <h3 className="text-2xl font-bold text-ink-900 mb-3">Wait until you can pay it all</h3>
+            <p className="text-slate-500 leading-7 mb-6">Save for months to raise the full cost upfront, while your customers keep finding businesses that are already online.</p>
             <ul className="space-y-2.5">
-              {["Standard project price", "Paid per the agreed project terms", "Full handover at delivery"].map((it) => (
-                <li key={it} className="flex gap-2.5 text-slate-600 text-sm">
-                  <CheckCircle2 size={17} className="text-brand-600 shrink-0 mt-0.5" /> {it}
+              {["Large lump sum upfront", "Cash tied up instead of growing the business", "Months of missed orders while you wait"].map((it) => (
+                <li key={it} className="flex gap-2.5 text-slate-500 text-sm">
+                  <XCircle size={17} className="text-slate-400 shrink-0 mt-0.5" /> {it}
                 </li>
               ))}
             </ul>
@@ -223,11 +224,11 @@ const BuildFlexPage = () => {
                   BuildFlex
                 </span>
               </div>
-              <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-2">Option B</p>
+              <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest mb-2">With BuildFlex</p>
               <h3 className="text-2xl font-bold text-white mb-3">Deposit + monthly instalments</h3>
-              <p className="text-slate-400 leading-7 mb-6">Start with an agreed deposit and spread the rest of the development cost over 3 to 6 months, for a small, clearly stated premium.</p>
+              <p className="text-slate-400 leading-7 mb-6">Start with an agreed deposit and spread the rest over 3 to 6 months. Your business is online while you pay.</p>
               <ul className="space-y-2.5">
-                {["BuildFlex price shown next to the standard price", "Full amount fixed before you sign", "Use your platform from launch day", "Handover on your final instalment"].map((it) => (
+                {["One clear price in your quote","Full amount fixed before you sign", "Use your platform from launch day", "Handover on your final instalment"].map((it) => (
                   <li key={it} className="flex gap-2.5 text-slate-300 text-sm">
                     <CheckCircle2 size={17} className="text-brand-300 shrink-0 mt-0.5" /> {it}
                   </li>
@@ -245,10 +246,10 @@ const BuildFlexPage = () => {
             <p className="text-brand-300/80 font-semibold text-sm uppercase tracking-widest mb-3">See the numbers</p>
             <h2 className="text-white font-bold heading-text mb-5">What could your plan look like?</h2>
             <p className="text-slate-400 leading-8 mb-8">
-              Pick a development budget and a payment period to see an example plan. Your actual quote sets the final price, premium, and deposit for your project.
+              Pick a project budget and a payment period to see an example plan. Longer plans cost a little more but give you smaller monthly payments. Your quote sets the final figures.
             </p>
 
-            <p className="text-white text-sm font-semibold mb-3">Development budget (standard price)</p>
+            <p className="text-white text-sm font-semibold mb-3">Project budget</p>
             <div className="flex flex-wrap gap-2 mb-4">
               {budgetPresets.map((b) => (
                 <button
@@ -264,9 +265,9 @@ const BuildFlexPage = () => {
             </div>
             <input
               type="range"
-              min={300_000}
+              min={100_000}
               max={10_000_000}
-              step={50_000}
+              step={25_000}
               value={budget}
               onChange={(e) => setBudget(Number(e.target.value))}
               aria-label="Development budget"
@@ -299,13 +300,11 @@ const BuildFlexPage = () => {
             </div>
             <dl className="space-y-3 text-sm">
               {[
-                ["Standard price", naira(budget)],
-                [`BuildFlex premium (${Math.round(plan.premium * 100)}%)`, naira(premium)],
-                ["BuildFlex price", naira(flexPrice)],
+                [`Project price (${plan.months}-month plan)`, naira(flexPrice)],
                 [`Deposit (${Math.round(DEPOSIT_RATE * 100)}%)`, naira(deposit)],
                 ["Balance spread over instalments", naira(flexPrice - deposit)],
               ].map(([k, v], i) => (
-                <div key={k} className={`flex justify-between gap-4 ${i === 2 ? "pt-3 border-t border-white/10 font-semibold text-white" : "text-slate-300"}`}>
+                <div key={k} className={`flex justify-between gap-4 ${i === 0 ? "pb-3 border-b border-white/10 font-semibold text-white" : "text-slate-300"}`}>
                   <dt>{k}</dt>
                   <dd className="text-right">{v}</dd>
                 </div>
@@ -330,15 +329,15 @@ const BuildFlexPage = () => {
         <div className="grid md:grid-cols-3 gap-6">
           <div className="rounded-3xl border border-mist-200 p-7">
             <HandCoins size={24} className="text-brand-600 mb-5" />
-            <h3 className="font-bold text-ink-900 text-lg mb-2">Development fee</h3>
-            <p className="text-slate-500 text-sm leading-6 mb-4">Design, engineering, testing, and deployment by our team.</p>
+            <h3 className="font-bold text-ink-900 text-lg mb-2">Your BuildFlex price</h3>
+            <p className="text-slate-500 text-sm leading-6 mb-4">Design, engineering, testing, and deployment by our team, in one fixed price before you sign.</p>
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">Spread with BuildFlex</p>
           </div>
           <div className="rounded-3xl border border-mist-200 p-7">
             <Sparkles size={24} className="text-brand-600 mb-5" />
-            <h3 className="font-bold text-ink-900 text-lg mb-2">BuildFlex premium</h3>
-            <p className="text-slate-500 text-sm leading-6 mb-4">A small, fixed percentage for paying over time. It's shown in your quote before you agree to anything.</p>
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">Included in your instalments</p>
+            <h3 className="font-bold text-ink-900 text-lg mb-2">Deposit &amp; instalments</h3>
+            <p className="text-slate-500 text-sm leading-6 mb-4">An agreed deposit to start, then equal monthly payments on dates written into your agreement.</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">No surprise charges</p>
           </div>
           <div className="rounded-3xl border border-ink-800 bg-ink-950 p-7">
             <Cloud size={24} className="text-brand-300 mb-5" />
@@ -515,7 +514,7 @@ const BuildFlexPage = () => {
               Tell us what you want to build. We&apos;ll scope it, send both quotes, and walk you through the plan before you commit to anything.
             </p>
             <div className="space-y-4">
-              {["Free scoping and two quotes", "A clear yes or no on your application","A signed agreement with your full payment schedule"].map((t) => (
+              {["Free scoping and a clear quote", "A clear yes or no on your application","A signed agreement with your full payment schedule"].map((t) => (
                 <p key={t} className="flex items-center gap-3 text-slate-300">
                   <CheckCircle2 size={18} className="text-brand-300 shrink-0" /> {t}
                 </p>
