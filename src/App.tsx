@@ -15,6 +15,8 @@ import SingleBlogPage from "@/features/singleBlog/SingleBlogPage";
 import BookCallPage from "@/features/book/BookCallPage";
 import OlecPage from "@/features/olec/OlecPage";
 import { captureAttribution } from "@/config/attribution";
+import { trackPageview } from "@/config/analytics";
+import TrafficPage from "@/features/traffic/TrafficPage";
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -24,6 +26,14 @@ const ScrollToTop = () => {
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }, [pathname, hash]);
+  return null;
+};
+
+const PageviewTracker = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    trackPageview(pathname);
+  }, [pathname]);
   return null;
 };
 
@@ -42,6 +52,7 @@ function App() {
   return (
     <>
       <ScrollToTop />
+      <PageviewTracker />
       <Toaster position="bottom-right" />
       <Header />
       <Routes>
@@ -56,6 +67,7 @@ function App() {
         <Route path="/blog/:id" element={<SingleBlogPage />} />
         <Route path="/book" element={<BookCallPage />} />
         <Route path="/olec" element={<OlecPage />} />
+        <Route path="/traffic" element={<TrafficPage />} />
         {/* The old contact form is replaced by the scoping-call booking. */}
         <Route path="/contact" element={<Navigate to="/book?source=contact-redirect" replace />} />
         <Route path="*" element={<NotFound />} />
