@@ -6,7 +6,8 @@ import { captureAttribution, getAttribution } from "@/config/attribution";
 const VISITOR_KEY = "entacrest_vid";
 const SESSION_KEY = "entacrest_sid";
 const REFERRER_SENT_KEY = "entacrest_ref_sent";
-const ENDPOINT = `${import.meta.env.VITE_BASE_URL}entacrest/analytics/pageview/`;
+// VITE_BASE_URL may or may not end with a slash; join it safely.
+const ENDPOINT = `${String(import.meta.env.VITE_BASE_URL || "").replace(/\/+$/, "")}/entacrest/analytics/pageview/`;
 
 export const DASHBOARD_PATH = "/traffic";
 
