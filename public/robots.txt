@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# /traffic and /olec stay out of search results through their "noindex" tags, which crawlers
+# can only see if they're allowed to fetch the pages.
+
+Sitemap: https://www.entacrest.com/sitemap.xml

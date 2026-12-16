@@ -90,20 +90,6 @@ const TrafficPage = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  // Keep the dashboard out of search engines.
-  useEffect(() => {
-    const meta = document.createElement("meta");
-    meta.name = "robots";
-    meta.content = "noindex, nofollow";
-    document.head.appendChild(meta);
-    const title = document.title;
-    document.title = "Traffic · Entacrest";
-    return () => {
-      meta.remove();
-      document.title = title;
-    };
-  }, []);
-
   useEffect(() => {
     let cancelled = false;
     setLoading(true);

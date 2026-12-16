@@ -1,0 +1,65 @@
+{
+  "site": {
+    "origin": "https://www.entacrest.com",
+    "name": "Entacrest",
+    "image": "/og-image.jpg",
+    "imageAlt": "Entacrest: websites, apps and business software for growing businesses"
+  },
+  "pages": {
+    "/": {
+      "title": "Entacrest | Websites, Mobile Apps & Business Software in Nigeria",
+      "description": "Entacrest builds websites, online stores, mobile apps and business software for SMEs, startups, NGOs and enterprises in Nigeria. Pay outright, or build now and pay in instalments with BuildFlex.",
+      "priority": 1.0
+    },
+    "/buildflex": {
+      "title": "BuildFlex: Build Now, Pay in Instalments | Entacrest",
+      "description": "Get your website, app or business software with a deposit from 30%, go live from launch day and spread the rest over 3 to 6 months. No hidden costs. Check if your project qualifies.",
+      "priority": 0.9
+    },
+    "/book": {
+      "title": "Book a Free 30-Minute Scoping Call | Entacrest",
+      "description": "Tell us about your website, app or software project and pick a time. In 30 minutes we'll cover scope, timeline and payment options, including BuildFlex. Free, no obligation.",
+      "priority": 0.9
+    },
+    "/products": {
+      "title": "Our Platforms: Synchgate, EBS & EMS | Entacrest",
+      "description": "Synchgate for payment orchestration, EBS for running small businesses and EMS for microfinance banks and cooperatives: the platforms Entacrest builds and runs itself.",
+      "priority": 0.8
+    },
+    "/products/ems": {
+      "title": "EMS: Core Banking Software for Microfinance Banks & Cooperatives | Entacrest",
+      "description": "EMS runs savings, thrift (ajo/esusu), loans, field collections, approvals and reports for microfinance banks, cooperatives and thrift societies, on your own computers or cloud.",
+      "priority": 0.8
+    },
+    "/work": {
+      "title": "Our Work: Platforms We've Built | Entacrest",
+      "description": "Case studies of the websites and platforms Entacrest has designed, built and launched for consumer fintech, ICT training and social-impact organisations.",
+      "priority": 0.7
+    },
+    "/about": {
+      "title": "About Entacrest | Technology Company in Lagos, Nigeria",
+      "description": "Entacrest is a Lagos technology company that builds custom software for businesses, runs its own platforms (Synchgate, EBS and EMS) and makes software easier to afford with BuildFlex.",
+      "priority": 0.6
+    },
+    "/blog": {
+      "title": "Blog | Entacrest",
+      "description": "Notes from the Entacrest team on building software, payments and technology for African businesses.",
+      "priority": 0.5
+    },
+    "/career": {
+      "title": "Careers at Entacrest",
+      "description": "Join the Entacrest team in Lagos and help build software and platforms for African businesses. See open roles and apply.",
+      "priority": 0.4
+    },
+    "/olec": {
+      "title": "OLEC'26 Website Voucher | Entacrest",
+      "description": "Claim your OLEC'26 website voucher: 50% off a business website worth ₦150,000.",
+      "noindex": true
+    },
+    "/traffic": {
+      "title": "Traffic | Entacrest",
+      "description": "Website traffic dashboard.",
+      "noindex": true
+    }
+  }
+}

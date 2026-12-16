@@ -17,6 +17,7 @@ import OlecPage from "@/features/olec/OlecPage";
 import { captureAttribution } from "@/config/attribution";
 import { trackPageview } from "@/config/analytics";
 import TrafficPage from "@/features/traffic/TrafficPage";
+import SeoManager from "@/seo/SeoManager";
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
@@ -53,6 +54,7 @@ function App() {
     <>
       <ScrollToTop />
       <PageviewTracker />
+      <SeoManager />
       <Toaster position="bottom-right" />
       <Header />
       <Routes>
